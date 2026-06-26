@@ -1,0 +1,845 @@
+html_content = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sinus.math — Онлайн-школа математики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #4f46e5;
+            --accent-glow: rgba(79, 70, 229, 0.15);
+            --bg-main: #fafafa;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text, .search-bar label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .bg-gradient-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 950px;
+            background: radial-gradient(circle at 80% 20%, rgba(238, 242, 255, 1) 0%, rgba(243, 244, 246, 0.7) 50%, rgba(250, 250, 250, 1) 100%);
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-gradient-shapes::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(147, 51, 234, 0.05) 100%);
+            border-radius: 43% 57% 70% 30% / 45% 45% 55% 55%;
+            top: -100px;
+            right: -100px;
+            filter: blur(40px);
+            animation: floatShape 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatShape {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, 50px) rotate(15deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            background: transparent;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--accent), #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-cta {
+            background-color: #ff9f1c;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(255, 159, 28, 0.3);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 159, 28, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .hero-section {
+            padding: 40px 0 80px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 580px;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-graphic {
+            position: relative;
+            width: 500px;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .math-sphere-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .math-symbol-main {
+            font-size: 140px;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.9;
+            filter: drop-shadow(0 10px 15px rgba(79, 70, 229, 0.2));
+            animation: gentleFloat 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-15px) scale(1.03); }
+        }
+
+        .floating-notification {
+            position: absolute;
+            top: 60px;
+            right: -20px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: floatBox 5s infinite alternate ease-in-out;
+            z-index: 2;
+            text-decoration: none;
+        }
+
+        .notif-icon {
+            width: 40px;
+            height: 40px;
+            background: #fffbeb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .notif-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .notif-text p {
+            font-size: 12px;
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        @keyframes floatBox {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-item {
+            flex: 1;
+            padding: 0 24px;
+            border-right: 1px solid rgba(226, 232, 240, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-item:last-of-type {
+            border-right: none;
+        }
+
+        .search-item label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .search-item select {
+            border: none;
+            background: transparent;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            outline: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .search-btn {
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            text-decoration: none;
+        }
+
+        .search-btn:hover {
+            background: var(--accent);
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+
+        .stat-item h3 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .about-text-p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .highlight-sidebar {
+            background: #eef2ff;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid rgba(79, 70, 229, 0.08);
+            position: relative;
+        }
+
+        .badge-pill-light {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            display: inline-block;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .highlight-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            margin-top: 24px;
+        }
+
+        .highlight-card h4 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .highlight-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .btn-small {
+            background: #ff9f1c;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-1px);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .program-card-large {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border-radius: 24px;
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .program-card-large::after {
+            content: '∑';
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 260px;
+            color: rgba(255, 255, 255, 0.03);
+            font-weight: 700;
+            font-family: serif;
+        }
+
+        .program-tag-free {
+            background: rgba(255,255,255,0.15);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        .program-card-small {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+
+        .program-card-small:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .program-desc {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+
+        .program-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .program-features li {
+            font-size: 13.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .program-card-large .program-desc {
+            color: #94a3b8;
+            max-width: 400px;
+        }
+
+        .lang-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .lang-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            color: var(--primary-light);
+        }
+
+        .program-card-large .lang-badge {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .footer-cta {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-cta h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-cta p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-phone {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        @media (max-width: 968px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+            }
+            .hero-graphic {
+                width: 100%;
+                max-width: 400px;
+                height: 380px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .search-bar {
+                flex-direction: column;
+                gap: 16px;
+                padding: 24px;
+            }
+            .search-item {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 0 0 16px 0;
+                width: 100%;
+            }
+            .about-grid, .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            .program-card-large {
+                grid-column: span 1;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient-shapes"></div>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <span class="logo-icon">∿</span>
+                <span class="logo-text">sinus.math</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">О школе</a></li>
+                <li><a href="#programs">Программы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" target="_blank" style="color: var(--accent); font-weight: 700;">Пройти тест 📝</a></li>
+                <li><a href="https://wa.me/996553996648" class="btn-cta" target="_blank">Регистрация</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">🐣 Новый формат математического образования</div>
+                <h1 class="hero-title">Раскроем потенциал в математике <span>без зубрежки</span></h1>
+                <p class="hero-desc">Авторские методики обучения, малые интерактивные группы и гарантированные результаты для учеников от 5 до 18 лет.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/996553996648" class="btn-cta" target="_blank">Занять место на марафоне</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="btn-secondary" target="_blank">Определить свой уровень 📝</a>
+                </div>
+            </div>
+
+            <div class="hero-graphic">
+                <div class="math-sphere-wrapper">
+                    <div class="math-symbol-main">sin</div>
+                </div>
+                <a href="https://wa.me/996553996648" class="floating-notification" target="_blank">
+                    <div class="notif-icon">🎁</div>
+                    <div class="notif-text">
+                        <h4>Регистрация открыта</h4>
+                        <p>Получите бесплатный сборник задач</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="search-bar">
+            <div class="search-item">
+                <label>Уровень обучения</label>
+                <select>
+                    <option>Elementary (Основы)</option>
+                    <option>Pre-Medium (Старт)</option>
+                    <option>Medium (Средний)</option>
+                    <option>Advanced (Олимпиады)</option>
+                </select>
+            </div>
+            <div class="search-item">
+                <label>Цель подготовки</label>
+                <select>
+                    <option>Устранение пробелов</option>
+                    <option>Опережение программы</option>
+                    <option>Подготовка к олимпиадам</option>
+                    <option>Поступление в лицеи</option>
+                </select>
+            </div>
+            <div class="search-item">
+                <label>Язык курса</label>
+                <select>
+                    <option>Русский язык</option>
+                    <option>Кыргыз тили</option>
+                    <option>English language</option>
+                </select>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="search-btn" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </a>
+        </section>
+
+        <section id="about" class="section about-grid">
+            <div>
+                <span class="section-tag">О нашей платформе</span>
+                <h2 class="section-title" style="margin-bottom: 24px;">Превращаем математику в любимый предмет</h2>
+                
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>15</h3>
+                        <p>Мест максимум<br>в группе марафона</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>3</h3>
+                        <p>Языка обучения<br>(KG, RU, EN)</p>
+                    </div>
+                </div>
+
+                <p class="about-text-p">Школа <strong>sinus.math</strong> создана для того, чтобы показать: математика — это не скучное заучивание формул, а увлекательный инструмент логики. Мы адаптируем программы под каждого ученика, ведем занятия интерактивно в Zoom и контролируем прогресс на каждом шагу.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="btn-secondary" target="_blank" style="margin-top: 10px;">Пройти онлайн-диагностику знаний</a>
+            </div>
+
+            <div class="highlight-sidebar">
+                <div class="badge-pill-light">Прямое зачисление на потоки</div>
+                <h3>Скидка до 100% на обучение</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">По результатам еженедельных экзаменов на бесплатном марафоне 2 лучших ученика получают полные гранты на обучение.</p>
+                
+                <div class="highlight-card">
+                    <h4>Марафон «First Sinus»</h4>
+                    <p>Старт уже 29 июня. Бесплатный доступ ко всем лекциям базового уровня.</p>
+                    <a href="https://wa.me/996553996648" target="_blank" class="btn-small">Занять место через WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="programs" class="section">
+            <div class="section-header">
+                <span class="section-tag">Наши актуальные курсы</span>
+                <h2 class="section-title">Выберите идеальный формат на лето</h2>
+            </div>
+
+            <div class="programs-grid">
+                <div class="program-card-large">
+                    <div>
+                        <span class="program-tag-free">Бесплатное участие</span>
+                        <h3 class="program-title" style="margin-top: 16px;">Марафон «First Sinus»</h3>
+                        <p class="program-desc">Ознакомительный марафон в живом Zoom-формате с распределением по 4 ключевым уровням сложности. Идеальный старт для качественной перезагрузки.</p>
+                        <div class="lang-badges">
+                            <span class="lang-badge">Elementary</span>
+                            <span class="lang-badge">Pre-Medium</span>
+                            <span class="lang-badge">Medium</span>
+                            <span class="lang-badge">Advanced</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 32px;">
+                        <ul class="program-features" style="color: #cbd5e1;">
+                            <li>✦ Малые группы (по 15 человек)</li>
+                            <li>✦ Домашние задания с проверкой</li>
+                            <li>✦ Авторский сборник в подарок</li>
+                        </ul>
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 16px;">
+                            <p style="font-weight: 700; font-size: 14px; color: #ff9f1c;">Старт: 29 июня</p>
+                            <a href="https://wa.me/996553996648" class="btn-small" target="_blank" style="background-color: #25d366;">Записаться в WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card-small">
+                    <div>
+                        <h3 class="program-title" style="font-size: 20px;">Летний Супер Интенсив</h3>
+                        <p class="program-desc" style="color: var(--text-muted);">30 дней непрерывного индивидуального обучения «один на один» с преподавателем для полного закрытия пробелов или олимпиадного взлета.</p>
+                        <ul class="program-features" style="color: var(--text-dark); font-weight: 500;">
+                            <li>✓ Занятия по 1 часу ежедневно</li>
+                            <li>✓ Индивидуальные воркшиты</li>
+                            <li>✓ Полная диагностика знаний</li>
+                        </ul>
+                        <div class="lang-badges">
+                            <span class="lang-badge">KG</span>
+                            <span class="lang-badge">RU</span>
+                            <span class="lang-badge">EN</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+                        <p style="font-size: 20px; font-weight: 800; color: var(--text-dark);">7 000 сом<span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">/мес</span></p>
+                        <a href="https://wa.me/996553996648" class="btn-small" target="_blank">Купить</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contacts" class="footer-cta">
+                <h3>Запишитесь на распределительное тестирование</h3>
+                <p>Количество индивидуальных мест и позиций в группах строго ограничено. Забронируйте участие прямо сейчас или сразу пройдите форму.</p>
+                <div style="margin-direction: column; gap: 16px; align-items: center; margin-top: 20px;">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="btn-secondary" target="_blank" style="margin-bottom: 16px; padding: 12px 30px;">Открыть Google Форму тестирования 📝</a>
+                    <div style="margin-top: 16px;">
+                        <a href="https://wa.me/996553996648" class="contact-phone" target="_blank">Написать в WhatsApp: +996 553 996 648</a>
+                        <p style="font-size: 13px; margin-top: 8px;">Instagram: @sinus.math</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
+"""
+
+with open("sinus_math_landing_v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("File successfully updated and saved as sinus_math_landing_v2.html")

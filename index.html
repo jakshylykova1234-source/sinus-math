@@ -1,26 +1,40 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sinus.math — Онлайн-школа математики</title>
+    <title>SiNUS MATH — марафоны и занятия по математике</title>
+    <meta name="description" content="Математические марафоны для школьников, подготовка к ОРТ, госэкзаменам и SAT Math. Индивидуальные и парные занятия онлайн и на дому.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="SiNUS MATH — марафоны и занятия по математике">
+    <meta property="og:description" content="Математические марафоны для школьников, подготовка к ОРТ, госэкзаменам и SAT Math. Индивидуальные и парные занятия онлайн и на дому.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon SVG with Integral/S shape -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563EB'/%3E%3Cpath d='M35,75 C35,65 45,55 50,50 C55,45 65,35 65,25 C65,15 55,15 50,25 C45,35 45,45 35,55 C25,65 25,75 35,75 Z' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='25' r='6' fill='white'/%3E%3Ccircle cx='50' cy='75' r='6' fill='white'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        /* Base Variables & Reset */
         :root {
-            --primary: #1e293b;
-            --primary-light: #334155;
-            --accent: #4f46e5;
-            --accent-glow: rgba(79, 70, 229, 0.15);
-            --bg-main: #fafafa;
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --text-dark: #0f172a;
-            --text-muted: #64748b;
-            --glass-border: rgba(255, 255, 255, 0.6);
-            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --color-bg: #FCFDFE;
+            --color-primary: #2563EB;
+            --color-primary-hover: #1D4ED8;
+            --color-primary-light: #EFF6FF;
+            --color-text-main: #1F2937;
+            --color-text-muted: #4B5563;
+            --color-border: #E5E7EB;
+            --color-card-bg: #FFFFFF;
+            --color-accent-bg: #F8FAFC;
+            --font-family: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --max-width: 1200px;
         }
 
         * {
@@ -29,817 +43,1763 @@ html_content = """<!DOCTYPE html>
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
         body {
-            font-family: 'Manrope', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-dark);
+            font-family: var(--font-family);
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
 
-        h1, h2, h3, .logo-text, .search-bar label {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        .bg-gradient-shapes {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 950px;
-            background: radial-gradient(circle at 80% 20%, rgba(238, 242, 255, 1) 0%, rgba(243, 244, 246, 0.7) 50%, rgba(250, 250, 250, 1) 100%);
-            z-index: -2;
-            overflow: hidden;
-        }
-
-        .bg-gradient-shapes::before {
-            content: '';
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(147, 51, 234, 0.05) 100%);
-            border-radius: 43% 57% 70% 30% / 45% 45% 55% 55%;
-            top: -100px;
-            right: -100px;
-            filter: blur(40px);
-            animation: floatShape 20s infinite alternate ease-in-out;
-        }
-
-        @keyframes floatShape {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(-50px, 50px) rotate(15deg); }
-        }
-
+        /* Common Layout & Container */
         .container {
-            max-width: 1200px;
+            width: 100%;
+            max-width: var(--max-width);
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        header {
-            padding: 24px 0;
-            background: transparent;
+        section {
+            padding: 100px 0;
+            position: relative;
         }
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        p {
+            color: var(--color-text-muted);
+        }
+
+        .section-header {
+            max-width: 640px;
+            margin-bottom: 56px;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--color-text-main);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            gap: 8px;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-card-bg);
+            color: var(--color-text-main);
+            border-color: var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-accent-bg);
+            border-color: #D1D5DB;
+            transform: translateY(-1px);
+        }
+
+        .btn-full {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background-color: rgba(252, 253, 254, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 8px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-text-main);
             text-decoration: none;
+            letter-spacing: -0.03em;
         }
 
-        .logo-icon {
-            font-size: 24px;
-            background: linear-gradient(135deg, var(--accent), #9333ea);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 800;
-        }
-
-        .logo-text {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--text-dark);
-            letter-spacing: -0.5px;
+        .logo svg {
+            width: 28px;
+            height: 28px;
         }
 
         .nav-links {
             display: flex;
-            list-style: none;
+            align-items: center;
             gap: 32px;
-            align-items: center;
         }
 
-        .nav-links a {
+        .nav-link {
+            color: var(--color-text-muted);
             text-decoration: none;
-            color: var(--primary-light);
-            font-weight: 600;
-            font-size: 14px;
-            transition: color 0.2s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
         }
 
-        .nav-links a:hover {
-            color: var(--accent);
+        .nav-link:hover {
+            color: var(--color-primary);
         }
 
-        .btn-cta {
-            background-color: #ff9f1c;
-            color: white !important;
-            padding: 10px 22px;
-            border-radius: 50px;
-            box-shadow: 0 4px 14px rgba(255, 159, 28, 0.3);
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 159, 28, 0.4);
-        }
-
-        .btn-secondary {
-            background-color: var(--accent);
-            color: white !important;
-            padding: 10px 22px;
-            border-radius: 50px;
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
-        }
-
-        .hero-section {
-            padding: 40px 0 80px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .burger-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
             position: relative;
+            z-index: 1010;
+        }
+
+        .burger-btn span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-text-main);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 360px;
+            height: 100vh;
+            background-color: var(--color-card-bg);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+            z-index: 1005;
+            padding: 100px 32px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu .nav-link {
+            font-size: 1.15rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1002;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            background: radial-gradient(circle at 90% 10%, rgba(37, 99, 245, 0.03) 0%, transparent 40%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 64px;
+            align-items: center;
         }
 
         .hero-content {
-            max-width: 580px;
-            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
-        .hero-badge {
+        .hero-tag {
             display: inline-flex;
             align-items: center;
-            background: white;
-            border: 1px solid rgba(226, 232, 240, 0.8);
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            background-color: var(--color-primary-light);
             padding: 6px 14px;
             border-radius: 100px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--accent);
             margin-bottom: 24px;
-            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-tag span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
         }
 
         .hero-title {
-            font-size: 48px;
-            font-weight: 800;
+            font-size: 3.5rem;
+            letter-spacing: -0.03em;
+            color: var(--color-text-main);
             line-height: 1.15;
-            color: var(--text-dark);
-            letter-spacing: -1px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
-        .hero-title span {
-            background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            font-size: 16px;
-            color: var(--text-muted);
+        .hero-description {
+            font-size: 1.15rem;
             margin-bottom: 32px;
-            max-width: 480px;
+            max-width: 540px;
         }
 
         .hero-buttons {
             display: flex;
             gap: 16px;
+            margin-bottom: 48px;
             flex-wrap: wrap;
         }
 
-        .hero-graphic {
+        /* Hero Visual Decor Block */
+        .hero-visual {
             position: relative;
-            width: 500px;
-            height: 450px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .math-sphere-wrapper {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 100%);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .math-symbol-main {
-            font-size: 140px;
-            font-weight: 800;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #4f46e5, #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.9;
-            filter: drop-shadow(0 10px 15px rgba(79, 70, 229, 0.2));
-            animation: gentleFloat 4s infinite alternate ease-in-out;
-        }
-
-        @keyframes gentleFloat {
-            0% { transform: translateY(0px) scale(1); }
-            100% { transform: translateY(-15px) scale(1.03); }
-        }
-
-        .floating-notification {
-            position: absolute;
-            top: 60px;
-            right: -20px;
-            background: white;
-            padding: 16px 20px;
-            border-radius: 20px;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            animation: floatBox 5s infinite alternate ease-in-out;
-            z-index: 2;
-            text-decoration: none;
-        }
-
-        .notif-icon {
-            width: 40px;
-            height: 40px;
-            background: #fffbeb;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .notif-text h4 {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .notif-text p {
-            font-size: 12px;
-            color: #f59e0b;
-            font-weight: 600;
-        }
-
-        @keyframes floatBox {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(10px); }
-        }
-
-        .search-bar {
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--shadow-md);
-            margin-top: -30px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .search-item {
-            flex: 1;
-            padding: 0 24px;
-            border-right: 1px solid rgba(226, 232, 240, 0.8);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .search-item:last-of-type {
-            border-right: none;
-        }
-
-        .search-item label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        .search-item select {
-            border: none;
-            background: transparent;
-            font-family: 'Manrope', sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-dark);
-            outline: none;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .search-btn {
-            background: var(--text-dark);
-            color: white;
-            border: none;
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s ease;
-            text-decoration: none;
-        }
-
-        .search-btn:hover {
-            background: var(--accent);
-        }
-
-        .section {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            margin-bottom: 50px;
-        }
-
-        .section-tag {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-            display: block;
-        }
-
-        .section-title {
-            font-size: 34px;
-            font-weight: 800;
-            color: var(--text-dark);
-            letter-spacing: -0.5px;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .stats-row {
-            display: flex;
-            gap: 40px;
-            margin-bottom: 32px;
-        }
-
-        .stat-item h3 {
-            font-size: 42px;
-            font-weight: 800;
-            color: var(--text-dark);
-            line-height: 1;
-        }
-
-        .stat-item p {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 6px;
-            font-weight: 500;
-        }
-
-        .about-text-p {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-bottom: 24px;
-        }
-
-        .highlight-sidebar {
-            background: #eef2ff;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
             border-radius: 24px;
             padding: 32px;
-            border: 1px solid rgba(79, 70, 229, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 400px;
+        }
+
+        /* Math decoration lines */
+        .math-decor-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .hero-visual-card {
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            padding: 20px;
+            border-radius: var(--border-radius);
             position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+            max-width: 280px;
         }
 
-        .badge-pill-light {
-            background: white;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 24px;
-            display: inline-block;
-            box-shadow: var(--shadow-sm);
+        .hero-visual-card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
-        .highlight-card {
-            background: white;
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: var(--shadow-md);
-            margin-top: 24px;
+        .hero-visual-card-time {
+            font-size: 0.8rem;
+            color: var(--color-primary);
+            font-weight: 500;
+            margin-bottom: 12px;
         }
 
-        .highlight-card h4 {
-            font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 8px;
+        .hero-visual-progress {
+            height: 6px;
+            background-color: var(--color-border);
+            border-radius: 3px;
+            overflow: hidden;
         }
 
-        .highlight-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
+        .hero-visual-progress-fill {
+            height: 100%;
+            background-color: var(--color-primary);
+            width: 75%;
         }
 
-        .btn-small {
-            background: #ff9f1c;
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
+        .hero-visual-badge {
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            padding: 10px 16px;
             border-radius: 100px;
-            font-size: 13px;
-            font-weight: 700;
-            display: inline-block;
-            transition: transform 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            align-self: flex-end;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.05);
         }
 
-        .btn-small:hover {
-            transform: translateY(-1px);
+        /* Hero Quick Features */
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            width: 100%;
+            border-top: 1px solid var(--color-border);
+            padding-top: 40px;
         }
 
+        .hero-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .hero-feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .hero-feature-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+            margin-top: 6px;
+        }
+
+        /* Programs Section */
         .programs-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
 
-        .program-card-large {
-            grid-column: span 2;
-            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
-            border-radius: 24px;
-            padding: 40px;
-            color: white;
+        .program-card {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 36px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
         }
 
-        .program-card-large::after {
-            content: '∑';
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+            border-color: #D1D5DB;
+        }
+
+        .program-card.featured {
+            border: 2px solid var(--color-primary);
+        }
+
+        .program-badge {
             position: absolute;
-            right: -20px;
-            bottom: -30px;
-            font-size: 260px;
-            color: rgba(255, 255, 255, 0.03);
-            font-weight: 700;
-            font-family: serif;
-        }
-
-        .program-tag-free {
-            background: rgba(255,255,255,0.15);
-            padding: 4px 12px;
-            border-radius: 100px;
-            font-size: 12px;
+            top: 24px;
+            right: 24px;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            font-size: 0.75rem;
             font-weight: 600;
-            width: fit-content;
-        }
-
-        .program-card-small {
-            background: white;
-            border-radius: 24px;
-            padding: 32px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease;
-        }
-
-        .program-card-small:hover {
-            transform: translateY(-5px);
+            padding: 4px 10px;
+            border-radius: 100px;
         }
 
         .program-title {
-            font-size: 24px;
-            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--color-text-main);
             margin-bottom: 12px;
-            letter-spacing: -0.5px;
+            padding-right: 80px; /* space for badge if any */
         }
 
         .program-desc {
-            font-size: 14px;
-            color: #94a3b8;
+            font-size: 0.95rem;
             margin-bottom: 24px;
+            min-height: 72px;
         }
 
-        .program-features {
-            list-style: none;
+        .program-directions {
             margin-bottom: 24px;
+            border-top: 1px solid var(--color-border);
+            padding-top: 16px;
         }
 
-        .program-features li {
-            font-size: 13.5px;
+        .program-dir-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-text-main);
             margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .program-dir-list {
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .program-dir-item {
+            font-size: 0.85rem;
+            background-color: var(--color-accent-bg);
+            border: 1px solid var(--color-border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--color-text-muted);
+        }
+
+        .program-meta {
+            border-top: 1px solid var(--color-border);
+            padding: 16px 0;
+            margin-bottom: 24px;
+        }
+
+        .program-meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .program-meta-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .program-meta-label {
+            color: var(--color-text-muted);
+        }
+
+        .program-meta-val {
+            font-weight: 500;
+            color: var(--color-text-main);
+        }
+
+        .program-price-block {
+            margin-top: auto;
+            margin-bottom: 24px;
+        }
+
+        .program-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+            line-height: 1;
+        }
+
+        .program-price-sub {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        /* What's Included Section */
+        .included-bg {
+            background-color: var(--color-accent-bg);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .included-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .included-card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+        }
+
+        .included-icon {
+            color: var(--color-primary);
+            margin-bottom: 16px;
+        }
+
+        .included-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--color-text-main);
+        }
+
+        .included-desc {
+            font-size: 0.9rem;
+        }
+
+        /* Individual & Pairs Sections */
+        .private-header-desc {
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .private-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .private-card {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .private-card:hover {
+            border-color: #D1D5DB;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+        }
+
+        .private-card-title {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .private-card-price {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+        }
+
+        .private-card-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .private-card-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+        }
+
+        .private-card-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .private-note {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        /* Advantages (Why Choose Us) Section */
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .adv-card {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            transition: var(--transition);
+        }
+
+        .adv-card:hover {
+            border-color: #D1D5DB;
+        }
+
+        .adv-num {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 16px;
+        }
+
+        .adv-title {
+            font-size: 1.2rem;
+            color: var(--color-text-main);
+            margin-bottom: 10px;
+        }
+
+        .adv-desc {
+            font-size: 0.95rem;
+        }
+
+        /* Registration Steps */
+        .steps-bg {
+            background-color: var(--color-accent-bg);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            width: 100%;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .step-item {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            position: relative;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .step-text {
+            font-size: 0.95rem;
+            color: var(--color-text-main);
+            font-weight: 500;
+        }
+
+        /* CTA Block */
+        .cta-section {
+            padding: 80px 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+            border-radius: 24px;
+            padding: 60px;
+            color: #FFFFFF;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card .math-decor-svg {
+            opacity: 0.15;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.25rem;
+            margin-bottom: 16px;
+            color: #FFFFFF;
+        }
+
+        .cta-desc {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+        }
+
+        .cta-btn {
+            background-color: #FFFFFF;
+            color: var(--color-primary);
+        }
+
+        .cta-btn:hover {
+            background-color: rgba(255, 255, 255, 0.95);
+            transform: translateY(-1px);
+        }
+
+        /* Accordion (FAQ) */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: #D1D5DB;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 24px;
+            text-align: left;
+            background: none;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--color-text-muted);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-content {
+            padding: 0 24px 24px;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-item.active .faq-panel {
+            max-height: 200px; /* arbitrary limit, fits standard content */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 80px 0 40px;
+            border-top: 1px solid #1E293B;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 64px;
+            margin-bottom: 48px;
+        }
+
+        .footer-logo {
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+            margin-bottom: 16px;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
         }
 
-        .program-card-large .program-desc {
-            color: #94a3b8;
-            max-width: 400px;
+        .footer-logo svg {
+            width: 32px;
+            height: 32px;
         }
 
-        .lang-badges {
-            display: flex;
-            gap: 8px;
-            margin-top: 16px;
+        .footer-desc {
+            font-size: 0.95rem;
+            color: #94A3B8;
+            margin-bottom: 24px;
+            max-width: 300px;
         }
 
-        .lang-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            background: #f1f5f9;
-            border-radius: 6px;
-            color: var(--primary-light);
+        .footer-contact {
+            color: #FFFFFF;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
         }
 
-        .program-card-large .lang-badge {
-            background: rgba(255,255,255,0.1);
-            color: white;
+        .footer-contact:hover {
+            color: var(--color-primary);
         }
 
-        .footer-cta {
-            background: white;
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--glass-border);
-            text-align: center;
-            margin-top: 60px;
-        }
-
-        .footer-cta h3 {
-            font-size: 24px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .footer-cta p {
-            color: var(--text-muted);
-            font-size: 15px;
+        .footer-title {
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             margin-bottom: 20px;
         }
 
-        .contact-phone {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--accent);
-            text-decoration: none;
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        @media (max-width: 968px) {
-            .hero-section {
-                flex-direction: column;
-                text-align: center;
-                gap: 50px;
-            }
-            .hero-graphic {
-                width: 100%;
-                max-width: 400px;
-                height: 380px;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
-            .search-bar {
-                flex-direction: column;
-                gap: 16px;
-                padding: 24px;
-            }
-            .search-item {
-                border-right: none;
-                border-bottom: 1px solid #e2e8f0;
-                padding: 0 0 16px 0;
-                width: 100%;
-            }
-            .about-grid, .programs-grid {
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1E293B;
+            padding-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748B;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-floating {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 56px;
+            height: 56px;
+            background-color: #25D366;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-floating:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-floating svg {
+            width: 28px;
+            height: 28px;
+            fill: #FFFFFF;
+        }
+
+        /* Animations on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-grid {
                 grid-template-columns: 1fr;
+                gap: 48px;
             }
-            .program-card-large {
-                grid-column: span 1;
+
+            .hero-visual {
+                min-height: 350px;
             }
+
+            .programs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .included-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .adv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: 64px;
+            }
+
             .nav-links {
                 display: none;
+            }
+
+            .burger-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .private-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .adv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-gradient-shapes"></div>
-
+    <!-- Header / Navigation -->
     <header>
-        <div class="container navbar">
-            <a href="#" class="logo">
-                <span class="logo-icon">∿</span>
-                <span class="logo-text">sinus.math</span>
+        <div class="container header-container">
+            <a href="#" class="logo" aria-label="SiNUS MATH">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" rx="20" fill="#2563EB"/>
+                    <path d="M35,75 C35,65 45,55 50,50 C55,45 65,35 65,25 C65,15 55,15 50,25 C45,35 45,45 35,55 C25,65 25,75 35,75 Z" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+                <span>SiNUS MATH</span>
             </a>
-            <ul class="nav-links">
-                <li><a href="#about">О школе</a></li>
-                <li><a href="#programs">Программы</a></li>
-                <li><a href="#contacts">Контакты</a></li>
-                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" target="_blank" style="color: var(--accent); font-weight: 700;">Пройти тест 📝</a></li>
-                <li><a href="https://wa.me/996553996648" class="btn-cta" target="_blank">Регистрация</a></li>
-            </ul>
+            
+            <nav class="nav-links">
+                <a href="#programs" class="nav-link">Программы</a>
+                <a href="#format" class="nav-link">Формат</a>
+                <a href="#advantages" class="nav-link">Преимущества</a>
+                <a href="#prices" class="nav-link">Цены</a>
+                <a href="#faq" class="nav-link">Вопросы</a>
+                <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20получить%20консультацию%20по%20обучению%20в%20SiNUS%20MATH." class="btn btn-primary" target="_blank" aria-label="Получить консультацию">Получить консультацию</a>
+            </nav>
+
+            <button class="burger-btn" aria-label="Открыть меню" id="burgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </header>
 
-    <main class="container">
-        <section class="hero-section">
-            <div class="hero-content">
-                <div class="hero-badge">🐣 Новый формат математического образования</div>
-                <h1 class="hero-title">Раскроем потенциал в математике <span>без зубрежки</span></h1>
-                <p class="hero-desc">Авторские методики обучения, малые интерактивные группы и гарантированные результаты для учеников от 5 до 18 лет.</p>
-                <div class="hero-buttons">
-                    <a href="https://wa.me/996553996648" class="btn-cta" target="_blank">Занять место на марафоне</a>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="btn-secondary" target="_blank">Определить свой уровень 📝</a>
-                </div>
-            </div>
+    <!-- Overlay & Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#programs" class="nav-link">Программы</a>
+        <a href="#format" class="nav-link">Формат</a>
+        <a href="#advantages" class="nav-link">Преимущества</a>
+        <a href="#prices" class="nav-link">Цены</a>
+        <a href="#faq" class="nav-link">Вопросы</a>
+        <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20получить%20консультацию%20по%20обучению%20в%20SiNUS%20MATH." class="btn btn-primary btn-full" target="_blank">Получить консультацию</a>
+    </div>
 
-            <div class="hero-graphic">
-                <div class="math-sphere-wrapper">
-                    <div class="math-symbol-main">sin</div>
-                </div>
-                <a href="https://wa.me/996553996648" class="floating-notification" target="_blank">
-                    <div class="notif-icon">🎁</div>
-                    <div class="notif-text">
-                        <h4>Регистрация открыта</h4>
-                        <p>Получите бесплатный сборник задач</p>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <span></span> Старт новых программ — 20 и 21 июля 2026 года
                     </div>
-                </a>
-            </div>
-        </section>
-
-        <section class="search-bar">
-            <div class="search-item">
-                <label>Уровень обучения</label>
-                <select>
-                    <option>Elementary (Основы)</option>
-                    <option>Pre-Medium (Старт)</option>
-                    <option>Medium (Средний)</option>
-                    <option>Advanced (Олимпиады)</option>
-                </select>
-            </div>
-            <div class="search-item">
-                <label>Цель подготовки</label>
-                <select>
-                    <option>Устранение пробелов</option>
-                    <option>Опережение программы</option>
-                    <option>Подготовка к олимпиадам</option>
-                    <option>Поступление в лицеи</option>
-                </select>
-            </div>
-            <div class="search-item">
-                <label>Язык курса</label>
-                <select>
-                    <option>Русский язык</option>
-                    <option>Кыргыз тили</option>
-                    <option>English language</option>
-                </select>
-            </div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="search-btn" target="_blank">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </a>
-        </section>
-
-        <section id="about" class="section about-grid">
-            <div>
-                <span class="section-tag">О нашей платформе</span>
-                <h2 class="section-title" style="margin-bottom: 24px;">Превращаем математику в любимый предмет</h2>
-                
-                <div class="stats-row">
-                    <div class="stat-item">
-                        <h3>15</h3>
-                        <p>Мест максимум<br>в группе марафона</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>3</h3>
-                        <p>Языка обучения<br>(KG, RU, EN)</p>
+                    <h1 class="hero-title">Математика, которую начинают понимать</h1>
+                    <p class="hero-description">Системные онлайн-занятия, марафоны и индивидуальное обучение для школьников. Понятные объяснения, авторские материалы и последовательная подготовка без хаоса и зубрёжки.</p>
+                    <div class="hero-buttons">
+                        <a href="#programs" class="btn btn-primary">Выбрать программу</a>
+                        <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20подобрать%20подходящую%20программу%20в%20SiNUS%20MATH." class="btn btn-secondary" target="_blank">Написать в WhatsApp</a>
                     </div>
                 </div>
 
-                <p class="about-text-p">Школа <strong>sinus.math</strong> создана для того, чтобы показать: математика — это не скучное заучивание формул, а увлекательный инструмент логики. Мы адаптируем программы под каждого ученика, ведем занятия интерактивно в Zoom и контролируем прогресс на каждом шагу.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="btn-secondary" target="_blank" style="margin-top: 10px;">Пройти онлайн-диагностику знаний</a>
-            </div>
+                <div class="hero-visual">
+                    <!-- Clean SVG Coordinate Grid / Geometry Line Decor -->
+                    <svg class="math-decor-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid)"/>
+                        <!-- Main Axes -->
+                        <line x1="200" y1="0" x2="200" y2="400" stroke="#E2E8F0" stroke-width="2"/>
+                        <line x1="0" y1="200" x2="400" y2="200" stroke="#E2E8F0" stroke-width="2"/>
+                        <!-- Smooth Math Sine Wave Curve -->
+                        <path d="M 50,200 Q 125,50 200,200 T 350,200" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Points and Decor lines -->
+                        <circle cx="125" cy="125" r="5" fill="#2563EB"/>
+                        <circle cx="275" cy="275" r="5" fill="#2563EB"/>
+                        <line x1="125" y1="125" x2="125" y2="200" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <line x1="275" y1="275" x2="275" y2="200" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <!-- Small Text Vector Graphics -->
+                        <text x="360" y="190" fill="#94A3B8" font-family="Inter" font-size="12">x</text>
+                        <text x="210" y="30" fill="#94A3B8" font-family="Inter" font-size="12">y</text>
+                    </svg>
 
-            <div class="highlight-sidebar">
-                <div class="badge-pill-light">Прямое зачисление на потоки</div>
-                <h3>Скидка до 100% на обучение</h3>
-                <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">По результатам еженедельных экзаменов на бесплатном марафоне 2 лучших ученика получают полные гранты на обучение.</p>
-                
-                <div class="highlight-card">
-                    <h4>Марафон «First Sinus»</h4>
-                    <p>Старт уже 29 июня. Бесплатный доступ ко всем лекциям базового уровня.</p>
-                    <a href="https://wa.me/996553996648" target="_blank" class="btn-small">Занять место через WhatsApp</a>
+                    <div class="hero-visual-card">
+                        <div class="hero-visual-card-title">Проработка тригонометрии</div>
+                        <div class="hero-visual-card-time">40 минут понятной математики</div>
+                        <div class="hero-visual-progress">
+                            <div class="hero-visual-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual-badge">
+                        f(x) = sin(x)
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <section id="programs" class="section">
+            <!-- Three Main Benefits -->
+            <div class="hero-features">
+                <div class="hero-feature-item">
+                    <div class="hero-feature-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <span class="hero-feature-text">Авторские материалы</span>
+                </div>
+                <div class="hero-feature-item">
+                    <div class="hero-feature-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="hero-feature-text">Понятная система обучения</span>
+                </div>
+                <div class="hero-feature-item">
+                    <div class="hero-feature-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <span class="hero-feature-text">Онлайн и очные форматы</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actual Programs Section -->
+    <section id="programs" class="reveal">
+        <div class="container">
             <div class="section-header">
-                <span class="section-tag">Наши актуальные курсы</span>
-                <h2 class="section-title">Выберите идеальный формат на лето</h2>
+                <span class="tag">Марафоны</span>
+                <h2>Выберите подходящий формат обучения</h2>
+                <p>Сейчас открыт набор только на основные программы. Остальные тематические марафоны появятся постепенно.</p>
             </div>
 
             <div class="programs-grid">
-                <div class="program-card-large">
+                <!-- Card 1 -->
+                <div class="program-card">
                     <div>
-                        <span class="program-tag-free">Бесплатное участие</span>
-                        <h3 class="program-title" style="margin-top: 16px;">Марафон «First Sinus»</h3>
-                        <p class="program-desc">Ознакомительный марафон в живом Zoom-формате с распределением по 4 ключевым уровням сложности. Идеальный старт для качественной перезагрузки.</p>
-                        <div class="lang-badges">
-                            <span class="lang-badge">Elementary</span>
-                            <span class="lang-badge">Pre-Medium</span>
-                            <span class="lang-badge">Medium</span>
-                            <span class="lang-badge">Advanced</span>
+                        <h3 class="program-title">Марафоны по классам</h3>
+                        <p class="program-desc">Системное повторение и укрепление школьной программы. Подходит ученикам, которым важно закрыть пробелы, увереннее решать задачи и подготовиться к новому учебному году.</p>
+                        
+                        <div class="program-directions">
+                            <h4 class="program-dir-title">Доступные направления</h4>
+                            <ul class="program-dir-list">
+                                <li class="program-dir-item">1–4 классы</li>
+                                <li class="program-dir-item">5–6 классы</li>
+                                <li class="program-dir-item">7–8 классы</li>
+                                <li class="program-dir-item">9–11 классы</li>
+                            </ul>
+                        </div>
+
+                        <div class="program-meta">
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Старт:</span>
+                                <span class="program-meta-val">20 июля 2026 года</span>
+                            </div>
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Расписание:</span>
+                                <span class="program-meta-val">Пн, Ср, Пт</span>
+                            </div>
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Продолжительность:</span>
+                                <span class="program-meta-val">40 минут</span>
+                            </div>
                         </div>
                     </div>
-                    <div style="margin-top: 32px;">
-                        <ul class="program-features" style="color: #cbd5e1;">
-                            <li>✦ Малые группы (по 15 человек)</li>
-                            <li>✦ Домашние задания с проверкой</li>
-                            <li>✦ Авторский сборник в подарок</li>
-                        </ul>
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 16px;">
-                            <p style="font-weight: 700; font-size: 14px; color: #ff9f1c;">Старт: 29 июня</p>
-                            <a href="https://wa.me/996553996648" class="btn-small" target="_blank" style="background-color: #25d366;">Записаться в WhatsApp</a>
+
+                    <div>
+                        <div class="program-price-block">
+                            <div class="program-price">1999 сом</div>
+                            <div class="program-price-sub">Стоимость полного марафона</div>
                         </div>
+                        <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20записаться%20на%20марафон%20по%20классам.%20Подскажите,%20пожалуйста,%20какая%20группа%20мне%20подойдёт." class="btn btn-primary btn-full" target="_blank">Записаться на марафон</a>
                     </div>
                 </div>
 
-                <div class="program-card-small">
+                <!-- Card 2 -->
+                <div class="program-card">
                     <div>
-                        <h3 class="program-title" style="font-size: 20px;">Летний Супер Интенсив</h3>
-                        <p class="program-desc" style="color: var(--text-muted);">30 дней непрерывного индивидуального обучения «один на один» с преподавателем для полного закрытия пробелов или олимпиадного взлета.</p>
-                        <ul class="program-features" style="color: var(--text-dark); font-weight: 500;">
-                            <li>✓ Занятия по 1 часу ежедневно</li>
-                            <li>✓ Индивидуальные воркшиты</li>
-                            <li>✓ Полная диагностика знаний</li>
-                        </ul>
-                        <div class="lang-badges">
-                            <span class="lang-badge">KG</span>
-                            <span class="lang-badge">RU</span>
-                            <span class="lang-badge">EN</span>
+                        <h3 class="program-title">Подготовка к ОРТ и экзаменам</h3>
+                        <p class="program-desc">Последовательная подготовка по математике: повторение тем, разбор типовых заданий, работа над ошибками и развитие скорости решения.</p>
+                        
+                        <div class="program-meta" style="margin-top: 40px;">
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Старт:</span>
+                                <span class="program-meta-val">21 июля 2026 года</span>
+                            </div>
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Расписание:</span>
+                                <span class="program-meta-val">Вт, Чт, Сб</span>
+                            </div>
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Продолжительность:</span>
+                                <span class="program-meta-val">40 минут</span>
+                            </div>
                         </div>
                     </div>
-                    <div style="margin-top: 24px; border-top: 1px solid #f1f5f9; padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
-                        <p style="font-size: 20px; font-weight: 800; color: var(--text-dark);">7 000 сом<span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">/мес</span></p>
-                        <a href="https://wa.me/996553996648" class="btn-small" target="_blank">Купить</a>
+
+                    <div>
+                        <div class="program-price-block">
+                            <div class="program-price">2999 сом</div>
+                            <div class="program-price-sub">Стоимость полного марафона</div>
+                        </div>
+                        <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20записаться%20на%20подготовку%20к%20ОРТ%20или%20госэкзаменам%20в%20SiNUS%20MATH." class="btn btn-primary btn-full" target="_blank">Записаться на подготовку</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Featured) -->
+                <div class="program-card featured">
+                    <span class="program-badge">Только математика</span>
+                    <div>
+                        <h3 class="program-title">SAT Math</h3>
+                        <p class="program-desc">Подготовка к математической части SAT: основные темы экзамена, стратегии решения, практика заданий и разбор сложных моментов.</p>
+                        
+                        <div class="program-meta" style="margin-top: 40px;">
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Старт:</span>
+                                <span class="program-meta-val">21 июля 2026 года</span>
+                            </div>
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Расписание:</span>
+                                <span class="program-meta-val">Вт, Чт, Сб</span>
+                            </div>
+                            <div class="program-meta-row">
+                                <span class="program-meta-label">Продолжительность:</span>
+                                <span class="program-meta-val">40 минут</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="program-price-block">
+                            <div class="program-price">3999 сом</div>
+                            <div class="program-price-sub">Стоимость полного марафона</div>
+                        </div>
+                        <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20записаться%20на%20марафон%20SAT%20Math%20в%20SiNUS%20MATH." class="btn btn-primary btn-full" target="_blank">Записаться на SAT Math</a>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div id="contacts" class="footer-cta">
-                <h3>Запишитесь на распределительное тестирование</h3>
-                <p>Количество индивидуальных мест и позиций в группах строго ограничено. Забронируйте участие прямо сейчас или сразу пройдите форму.</p>
-                <div style="margin-direction: column; gap: 16px; align-items: center; margin-top: 20px;">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsdwSSiXCP2qAZrtu3nBDlLBBWO6t6HSoLDRbRdcgieeg-QQ/viewform?usp=dialog" class="btn-secondary" target="_blank" style="margin-bottom: 16px; padding: 12px 30px;">Открыть Google Форму тестирования 📝</a>
-                    <div style="margin-top: 16px;">
-                        <a href="https://wa.me/996553996648" class="contact-phone" target="_blank">Написать в WhatsApp: +996 553 996 648</a>
-                        <p style="font-size: 13px; margin-top: 8px;">Instagram: @sinus.math</p>
+    <!-- What's Included Section -->
+    <section id="format" class="included-bg reveal">
+        <div class="container">
+            <div class="included-grid">
+                <div>
+                    <div class="section-header" style="margin-bottom: 32px;">
+                        <span class="tag">Организация</span>
+                        <h2>Что входит в марафоны</h2>
+                        <p>Каждая программа строится как единая система. Ученик не просто смотрит уроки, а регулярно практикуется, выполняет задания и закрепляет пройденные темы.</p>
+                    </div>
+                </div>
+
+                <div class="included-features">
+                    <!-- Unit 1 -->
+                    <div class="included-card">
+                        <div class="included-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="included-title">Последовательные уроки</h4>
+                        <p class="included-desc">Разбираем темы от простых к сложным по чёткому плану.</p>
+                    </div>
+                    <!-- Unit 2 -->
+                    <div class="included-card">
+                        <div class="included-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            </svg>
+                        </div>
+                        <h4 class="included-title">Домашние задания</h4>
+                        <p class="included-desc">Практика после каждого занятия для закрепления теории.</p>
+                    </div>
+                    <!-- Unit 3 -->
+                    <div class="included-card">
+                        <div class="included-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="included-title">Экзамены и контроль</h4>
+                        <p class="included-desc">Периодическая проверка знаний для отслеживания прогресса.</p>
+                    </div>
+                    <!-- Unit 4 -->
+                    <div class="included-card">
+                        <div class="included-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <h4 class="included-title">Авторские материалы</h4>
+                        <p class="included-desc">Понятные конспекты и аккуратные структурированные шпаргалки.</p>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
+    <!-- Individual Lessons Section -->
+    <section id="prices" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Индивидуально</span>
+                <h2>Индивидуальный темп и персональная программа</h2>
+                <p>Дату начала, продолжительность обучения и расписание ученик выбирает индивидуально. Программа составляется с учётом уровня, целей и сложных тем.</p>
+            </div>
+
+            <div class="private-grid">
+                <!-- Card Online -->
+                <div class="private-card">
+                    <div>
+                        <h3 class="private-card-title">Онлайн</h3>
+                        <div class="private-card-price">499 сом <span style="font-size: 1rem; color: var(--color-text-muted); font-weight: normal;">/ час</span></div>
+                        <ul class="private-card-list">
+                            <li>Персональная программа</li>
+                            <li>Удобное расписание</li>
+                            <li>Занятия из любой точки</li>
+                            <li>Работа над конкретными темами</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20записаться%20на%20индивидуальные%20онлайн-занятия.%20Стоимость%20—%20499%20сом%20за%20час." class="btn btn-primary btn-full" target="_blank">Записаться онлайн</a>
+                </div>
+
+                <!-- Card On-Site -->
+                <div class="private-card">
+                    <div>
+                        <h3 class="private-card-title">На дому</h3>
+                        <div class="private-card-price">799 сом <span style="font-size: 1rem; color: var(--color-text-muted); font-weight: normal;">/ час</span></div>
+                        <ul class="private-card-list">
+                            <li>Индивидуальное внимание</li>
+                            <li>Очный формат</li>
+                            <li>Персональная программа</li>
+                            <li>Согласование времени и места</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20об%20индивидуальных%20занятиях%20на%20дому.%20Стоимость%20—%20799%20сом%20за%20час." class="btn btn-secondary btn-full" target="_blank">Узнать об очных занятиях</a>
+                </div>
+            </div>
+            <p class="private-note">Возможность выезда зависит от района и свободного расписания. Подробности уточняются во время консультации.</p>
+        </div>
+    </section>
+
+    <!-- Pair Lessons Section -->
+    <section class="reveal" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">В паре</span>
+                <h2>Учиться вместе — выгоднее</h2>
+                <p>Формат для двух учеников примерно одного уровня. Подходит друзьям, одноклассникам, братьям или сёстрам, которым комфортно заниматься вместе.</p>
+            </div>
+
+            <div class="private-grid">
+                <!-- Pair Online -->
+                <div class="private-card">
+                    <div>
+                        <h3 class="private-card-title">Онлайн</h3>
+                        <div class="private-card-price">299 сом <span style="font-size: 1rem; color: var(--color-text-muted); font-weight: normal;">/ час с каждого</span></div>
+                    </div>
+                    <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20парных%20онлайн-занятиях.%20Стоимость%20—%20299%20сом%20за%20час%20с%20каждого%20ученика." class="btn btn-primary btn-full" target="_blank">Записаться на парное занятие</a>
+                </div>
+
+                <!-- Pair On-Site -->
+                <div class="private-card">
+                    <div>
+                        <h3 class="private-card-title">На дому</h3>
+                        <div class="private-card-price">599 сом <span style="font-size: 1rem; color: var(--color-text-muted); font-weight: normal;">/ час с каждого</span></div>
+                    </div>
+                    <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20парных%20занятиях%20на%20дому.%20Стоимость%20—%20599%20сом%20за%20час%20с%20каждого%20ученика." class="btn btn-secondary btn-full" target="_blank">Записаться на парное занятие</a>
+                </div>
+            </div>
+            <p class="private-note">Для эффективного обучения желательно, чтобы ученики были примерно одного возраста и уровня подготовки.</p>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Преимущества</span>
+                <h2>Почему выбирают SiNUS MATH</h2>
+            </div>
+
+            <div class="adv-grid">
+                <!-- Card 1 -->
+                <div class="adv-card">
+                    <div class="adv-num">01</div>
+                    <h3 class="adv-title">Понятные объяснения</h3>
+                    <p class="adv-desc">Сложные темы разбираются поэтапно, без пропусков и лишней спешки.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="adv-card">
+                    <div class="adv-num">02</div>
+                    <h3 class="adv-title">Авторские материалы</h3>
+                    <p class="adv-desc">Для уроков используются аккуратные рабочие листы, задания и материалы в едином стиле.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="adv-card">
+                    <div class="adv-num">03</div>
+                    <h3 class="adv-title">Система вместо хаоса</h3>
+                    <p class="adv-desc">Темы выстроены последовательно: от основы к более сложным заданиям.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="adv-card">
+                    <div class="adv-num">04</div>
+                    <h3 class="adv-title">Регулярная практика</h3>
+                    <p class="adv-desc">Ученик не только слушает объяснение, но и самостоятельно решает задачи.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="adv-card">
+                    <div class="adv-num">05</div>
+                    <h3 class="adv-title">Разные форматы</h3>
+                    <p class="adv-desc">Можно выбрать марафон, индивидуальное или парное обучение.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="adv-card">
+                    <div class="adv-num">06</div>
+                    <h3 class="adv-title">Удобная консультация</h3>
+                    <p class="adv-desc">Перед записью можно задать вопросы и подобрать подходящую программу через WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works (Steps) Section -->
+    <section class="steps-bg reveal">
+        <div class="container steps-container">
+            <div class="section-header" style="text-align: center; margin-bottom: 56px; width: 100%;">
+                <span class="tag" style="margin-left: auto; margin-right: auto;">Процесс</span>
+                <h2 style="margin-left: auto; margin-right: auto;">Как проходит запись</h2>
+            </div>
+
+            <div class="steps-grid">
+                <!-- Step 1 -->
+                <div class="step-item">
+                    <div class="step-badge">1</div>
+                    <p class="step-text">Вы выбираете подходящую программу</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="step-item">
+                    <div class="step-badge">2</div>
+                    <p class="step-text">Пишете нам напрямую в WhatsApp</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="step-item">
+                    <div class="step-badge">3</div>
+                    <p class="step-text">Уточняете класс, текущий уровень и цель обучения</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="step-item">
+                    <div class="step-badge">4</div>
+                    <p class="step-text">Получаете информацию об оплате и начале занятий</p>
+                </div>
+            </div>
+
+            <a href="https://wa.me/996553996648?text=Здравствуйте!%20Хочу%20получить%20консультацию%20и%20подобрать%20формат%20обучения%20в%20SiNUS%20MATH." class="btn btn-primary" target="_blank" style="padding: 14px 36px;">Получить консультацию</a>
+        </div>
+    </section>
+
+    <!-- Accent CTA Section -->
+    <section class="cta-section reveal">
+        <div class="container">
+            <div class="cta-card">
+                <!-- Background Line Decors -->
+                <svg class="math-decor-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="150" stroke="white" stroke-width="1" stroke-dasharray="10 10"/>
+                    <line x1="0" y1="200" x2="400" y2="200" stroke="white" stroke-width="1"/>
+                    <line x1="200" y1="0" x2="200" y2="400" stroke="white" stroke-width="1"/>
+                </svg>
+                
+                <div class="cta-content">
+                    <h2 class="cta-title">Не уверены, какая программа подойдёт?</h2>
+                    <p class="cta-desc">Напишите класс ученика, текущий уровень и цель обучения. Мы поможем выбрать подходящий формат.</p>
+                    <a href="https://wa.me/996553996648?text=Здравствуйте!%20Помогите,%20пожалуйста,%20подобрать%20подходящую%20программу%20обучения.%20Класс%20ученика:%20" class="btn cta-btn" target="_blank">
+                        Написать в WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq" class="reveal">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 56px; width: 100%;">
+                <span class="tag" style="margin-left: auto; margin-right: auto;">FAQ</span>
+                <h2 style="margin-left: auto; margin-right: auto;">Частые вопросы</h2>
+            </div>
+
+            <div class="faq-list">
+                <!-- Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Когда начинаются марафоны по классам?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-content">
+                            Марафоны для учеников 1–11 классов начинаются 20 июля 2026 года. Занятия проходят по понедельникам, средам и пятницам по 40 минут.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Когда начинается подготовка к ОРТ и госэкзаменам?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-content">
+                            Программа начинается 21 июля 2026 года. Занятия проходят по вторникам, четвергам и субботам по 40 минут.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Что входит в SAT?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-content">
+                            Программа посвящена только математической части SAT. Старт — 21 июля 2026 года.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Можно ли выбрать дату индивидуальных занятий самостоятельно?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-content">
+                            Да. Дата начала, расписание и продолжительность обучения согласовываются индивидуально.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Можно ли заниматься вдвоём?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-content">
+                            Да. Доступны парные занятия онлайн и на дому. Желательно, чтобы ученики были примерно одного уровня.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span>Как записаться?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-content">
+                            Нажмите на любую кнопку записи и отправьте сообщение в WhatsApp. После этого можно уточнить программу, расписание и формат обучения.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo" aria-label="SiNUS MATH">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100" height="100" rx="20" fill="#2563EB"/>
+                            <path d="M35,75 C35,65 45,55 50,50 C55,45 65,35 65,25 C65,15 55,15 50,25 C45,35 45,45 35,55 C25,65 25,75 35,75 Z" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                        <span>SiNUS MATH</span>
+                    </a>
+                    <p class="footer-desc">Онлайн-школа математики. Понятно. Последовательно. Системно.</p>
+                    <a href="https://wa.me/996553996648" class="footer-contact" target="_blank">+996 553 996 648</a>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Обучение</h4>
+                    <ul class="footer-links">
+                        <li><a href="#programs">Программы</a></li>
+                        <li><a href="#prices">Индивидуальные занятия</a></li>
+                        <li><a href="#prices">Парные занятия</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Полезно</h4>
+                    <ul class="footer-links">
+                        <li><a href="#faq">Вопросы и ответы</a></li>
+                        <li><a href="#advantages">Преимущества</a></li>
+                        <li><a href="#format">Формат обучения</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 SiNUS MATH. Все права защищены.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Sticky WhatsApp Icon -->
+    <a href="https://wa.me/996553996648" class="whatsapp-floating" target="_blank" aria-label="Связаться в WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.488 2.01 14.032 1.012 12.008 1.012c-5.443 0-9.867 4.371-9.871 9.8-.001 1.696.449 3.35 1.301 4.808l-.974 3.559 3.583-.925zm13.111-7.143c-.302-.15-1.783-.88-2.059-.98-.277-.1-.478-.15-.679.15-.201.3-.777.98-.953 1.18-.176.2-.352.226-.654.076-.301-.15-1.272-.469-2.424-1.494-.897-.801-1.503-1.792-1.68-2.093-.177-.3-.019-.462.13-.612.135-.135.302-.35.453-.526.15-.175.201-.3.302-.5.101-.2.05-.376-.025-.526-.075-.15-.679-1.636-.93-2.24-.244-.587-.492-.507-.679-.517-.175-.01-.377-.01-.578-.01-.201 0-.528.075-.804.376-.277.3-1.054 1.03-1.054 2.51 0 1.48 1.079 2.913 1.23 3.114.15.2 2.124 3.243 5.145 4.547.719.31 1.28.497 1.718.636.722.23 1.378.197 1.898.12.579-.087 1.783-.73 2.034-1.43.251-.7.251-1.3.176-1.43-.076-.13-.277-.201-.579-.351z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Smooth Scroll anchors with page header offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 72;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if active
+                    mobileMenu.classList.remove('active');
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Mobile Menu Interactions
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+
+        burgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Accordion Interactive Logic
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            trigger.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all other accordions
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // Reveal animations on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 100; // trigger early on screen entering
+
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Run once initially in case elements are already visible
+        revealOnScroll();
+    </script>
 </body>
 </html>
-"""
-
-with open("sinus_math_landing_v2.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("File successfully updated and saved as sinus_math_landing_v2.html")
